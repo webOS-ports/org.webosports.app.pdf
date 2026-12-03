@@ -66,14 +66,23 @@ Dialog {
         Qt.callLater(function() { field.textInput.forceActiveFocus(); });
     }
 
-    // DialogLineInput sits 2 units above the middle of its row, so a row
-    // this short puts it just over the keys, at the same gap as between them.
-    Row {
-        height: Units.gu(2)
+    // The line just over the keys, 2 units above them, at the top of a box
+    // that holds it whole. It used to sit 2 units above the middle of a
+    // 2-unit Row, mostly outside it: Qt 6.12 then gave a tap on the line (or
+    // its Show) to the dialog behind, and the dialog, sized to its contents,
+    // left too little room and the line covered the message.
+    Item {
+        width: field.width
+        height: field.height + Units.gu(1.5)
         DialogLineInput {
             id: field
             objectName: "passwordField"
+            anchors.verticalCenter: undefined
+            anchors.top: parent.top
             echoMode: TextInput.Password
+            // Show/Hide at its right, to check what was typed before Open;
+            // masked again when the line is emptied or the dialog closes.
+            revealable: true
             // A dot Prelude has (the default one is not in it, and nothing
             // showed), and no capitals or guesses in a password.
             passwordCharacter: "\u2022"
