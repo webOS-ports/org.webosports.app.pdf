@@ -361,9 +361,21 @@ TestCase {
         tryVerify(function() { return v.document.status === PdfDocument.Locked && dialog.opened; }, 5000);
         verify(dialog.wrong);
         shot("password");
+        // Asked again with the line empty and masked; Show shows what is
+        // typed, with no guesses from the keyboard.
+        compare(field.text, "");
+        compare(field.echoMode, TextInput.Password);
         field.text = "secret";
+        var reveal = findChild(field, "passwordRevealToggle");
+        verify(reveal && reveal.visible, "the password has Show");
+        mouseClick(reveal);
+        compare(field.echoMode, TextInput.Normal, "Show shows the password");
+        verify(field.inputMethodHints & Qt.ImhNoPredictiveText);
+        verify(field.inputMethodHints & Qt.ImhSensitiveData);
+        shot("password-shown");
         dialog.accept();
         tryVerify(function() { return v.document.status === PdfDocument.Ready; }, 5000);
+        compare(field.echoMode, TextInput.Password, "masked again once the dialog closed");
         compare(v.document.pageCount, 12);
         verify(v.document.encrypted);
         // The field gives the focus back, so the keyboard does not stay up.

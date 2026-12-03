@@ -68,7 +68,7 @@ search not wrapping round, a test fails each time.
   page keys, Go to Page by label, find (and a match never left under the
   find bar), links and back from them, the web link asking, the contents
   and the pages, turning, fit page, night, double tap zooming (and not
-  counting as a tap), a password wrong then right, damaged, missing and
+  counting as a tap), a password wrong then right (and Show showing it), damaged, missing and
   remote documents, launch parameters reusing the reader, coming back where
   the reader left, copying a word (the copy bar clear of it), Document
   Info, and each dialog's keys above a keyboard as tall as the Q25's (the
