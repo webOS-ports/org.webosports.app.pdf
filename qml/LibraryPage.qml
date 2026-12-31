@@ -141,12 +141,6 @@ Page {
         title: "PDF Viewer"
         icon: appWindow.appIcon
         compact: appWindow.compact
-        actionComponent: IconButton {
-            objectName: "libraryMenuButton"
-            image: "more-dark"
-            plain: true
-            onClicked: appWindow.openAppMenu()
-        }
     }
 
     ColumnLayout {

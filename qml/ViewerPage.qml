@@ -479,12 +479,6 @@ Page {
                     enabled: pdf.status === PdfDocument.Ready && pdf.path !== ""
                     onClicked: page.printDocument()
                 }
-                IconButton {
-                    objectName: "viewerMenuButton"
-                    image: "more-dark"
-                    plain: true
-                    onClicked: appWindow.openAppMenu()
-                }
             }
         }
 
